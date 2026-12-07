@@ -217,5 +217,32 @@
       if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const hero=document.querySelector('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;hero.querySelectorAll('.floaty').forEach((el,i)=>{el.style.marginLeft=(x*(i+1)*5)+'px';el.style.marginTop=(y*(i+1)*4)+'px'})})}
     })();
   </script>
+
+  <script>
+    /* Точная высота страницы для Vibe: дублируем set_height без 400-мс дребезга моста.
+       Высоту берём только по содержимому body (не по viewport), чтобы не было лавины +100px. */
+    (() => {
+      let last = 0, timer = 0;
+      function send() {
+        try {
+          const b = document.body;
+          if (!b) return;
+          const h = Math.max(Math.ceil(b.getBoundingClientRect().height), b.offsetHeight);
+          if (!h || Math.abs(h - last) <= 2) return;
+          last = h;
+          window.parent.postMessage({ source: 'vibe-sandbox', type: 'set_height', payload: { height: h + 60 } }, '*');
+        } catch (e) {}
+      }
+      function sendSoon() { clearTimeout(timer); timer = setTimeout(send, 450); }
+      document.addEventListener('DOMContentLoaded', () => {
+        send();
+        [150, 400, 900, 1600, 2500, 4000, 6000].forEach(ms => setTimeout(send, ms));
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendSoon).observe(document.body);
+      });
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+    })();
+  </script>
 </body>
 </html>
