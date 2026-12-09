@@ -182,10 +182,7 @@
       const tg=window.Telegram?.WebApp;
       const maxApp=window.WebApp;
       const isTelegram=!!tg?.initData;
-      const maxInit=!!(maxApp&&(maxApp.initData||maxApp.platform||maxApp.deviceName||maxApp.initDataUnsafe?.user));
-      let inFrame=false;try{inFrame=!!window.parent&&window.parent!==window}catch(e){}
-      const ref=document.referrer||'';
-      const isMax=!isTelegram&&(maxInit||inFrame||/notibot|vibe|max\.ru/i.test(ref));
+      const isMax=!isTelegram;
       const CHAT_TG='https://t.me/+p00Riqb_MQ0yNzQy';
       const CHAT_MAX='https://max.ru/join/6jNvQ0Z-RFf2H3gv5HKsqP9ZTt41pqGZbH514y-pVCk';
       const CHAT_URL=isMax?CHAT_MAX:CHAT_TG;
@@ -193,7 +190,7 @@
       try{if(isMax){maxApp?.ready?.()}else{tg?.ready();tg?.expand();tg?.setHeaderColor?.('#21172D');tg?.setBackgroundColor?.('#21172D')}}catch(e){}
       const haptic=()=>{try{(isMax?maxApp:tg)?.HapticFeedback?.impactOccurred('light')}catch(e){}};
       document.querySelectorAll('[data-scroll]').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById(btn.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});haptic()}));
-      document.addEventListener('click',e=>{const link=e.target.closest('a[data-chat]');if(!link)return;haptic();try{if(isMax&&maxApp?.openMaxLink){e.preventDefault();maxApp.openMaxLink(CHAT_MAX)}else if(!isMax&&tg?.openTelegramLink){e.preventDefault();tg.openTelegramLink(CHAT_TG)}}catch(err){}});
+      document.addEventListener('click',e=>{const link=e.target.closest('a[data-chat]');if(!link)return;haptic();try{if(link.closest('#typeSheet'))closeSheet();if(!isMax&&tg?.openTelegramLink){e.preventDefault();tg.openTelegramLink(CHAT_TG)}}catch(err){}});
 
       const typeData={
         seeker:{title:'ИСКАТЕЛЬ',accent:'#7950A8',lead:'Вы уже состоялись в одной профессиональной сфере, но сейчас осваиваете новое направление.',body:'Внутри есть интерес, желание развиваться и помогать людям по-новому. Но пока не хватает практики, уверенности или понимания, как заявить о себе в новой роли.',question:'Как перейти в новую экспертную идентичность и начать проявляться увереннее?'},
