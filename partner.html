@@ -182,7 +182,10 @@
       const tg=window.Telegram?.WebApp;
       const maxApp=window.WebApp;
       const isTelegram=!!tg?.initData;
-      const isMax=!isTelegram&&!!(maxApp&&(maxApp.initData||maxApp.platform||maxApp.deviceName||maxApp.initDataUnsafe?.user));
+      const maxInit=!!(maxApp&&(maxApp.initData||maxApp.platform||maxApp.deviceName||maxApp.initDataUnsafe?.user));
+      let inFrame=false;try{inFrame=!!window.parent&&window.parent!==window}catch(e){}
+      const ref=document.referrer||'';
+      const isMax=!isTelegram&&(maxInit||inFrame||/notibot|vibe|max\.ru/i.test(ref));
       const CHAT_TG='https://t.me/+p00Riqb_MQ0yNzQy';
       const CHAT_MAX='https://max.ru/join/6jNvQ0Z-RFf2H3gv5HKsqP9ZTt41pqGZbH514y-pVCk';
       const CHAT_URL=isMax?CHAT_MAX:CHAT_TG;
